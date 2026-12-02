@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B2A5B">
+<title>Recharger - electrodigital</title>
+
+<style>
+:root{--navy:#0B2A5B;--blue:#0E4A8F;--cyan:#16B8E0;--cyan-light:#5ED8F5;--cyan-dark:#0A87AB;--bg:#f2f6fb;--field:#f3f5f8;--line:#c9e7f1;--card-line:#e1e8f0;--text:#12233f;--muted:#6b7a90}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(180deg,#0B2A5B,#0E4A8F);color:#fff;padding:max(14px,env(safe-area-inset-top)) 14px 22px;border-radius:0 0 26px 26px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:92px}
+.back{width:44px;height:44px;border:0;background:#ffffff1f;color:#fff;border-radius:14px;display:grid;place-items:center;cursor:pointer}
+.back svg{width:24px;height:24px}
+header h1{font-size:18px;font-weight:700;text-align:center}
+.container{width:100%;max-width:480px;margin:18px auto 0;padding:0 16px}
+.intro{margin:6px 2px 18px}
+.intro h2{font-size:22px;color:var(--navy);margin-bottom:6px}
+.intro p{font-size:14px;color:var(--muted);line-height:1.55}
+.card{background:#fff;border:1px solid var(--card-line);border-radius:18px;padding:20px 18px;margin-bottom:16px;box-shadow:0 4px 14px #0b2a5b10}
+.card-title{font-size:13px;font-weight:700;margin-bottom:18px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.field{margin-bottom:20px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:9px}
+.input{display:flex;align-items:center;gap:12px;height:56px;padding:0 14px;background:var(--field);border:1.5px solid var(--line);border-radius:10px;transition:border-color .15s,box-shadow .15s}
+.input:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px #16b8e033}
+.input svg{flex:none;width:24px;height:24px;color:var(--cyan-dark)}
+.input input{flex:1;min-width:0;height:100%;border:0;background:transparent;font:inherit;font-size:16px;color:var(--text);outline:none}
+.input input::placeholder{color:var(--muted)}
+.input .unit{flex:none;font-size:13px;font-weight:700;color:var(--cyan-dark)}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+.quick-amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.quick-amounts button{height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:700;color:var(--navy);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.quick-amounts button:active{transform:scale(.97)}
+.quick-amounts button.selected{border-color:var(--navy);background:var(--navy);color:#fff}
+.submit{display:block;width:100%;height:56px;margin-top:20px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer;transition:background .15s,transform .1s}
+.submit:hover{background:var(--blue)}
+.submit:active{transform:scale(.98)}
+.submit:disabled{opacity:.6;cursor:not-allowed}
+.back:focus-visible,.submit:focus-visible,.quick-amounts button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.status{display:none;margin-top:16px;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.5;text-align:center}
+.status.error{display:block;background:#fdeeee;color:#a32929}
+.status.info{display:block;background:#e8f8fd;color:#0f4c63}
+.status.success{display:block;background:#e9f8ef;color:#1a6b3b}
+.security{display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;color:var(--muted);font-size:12px;margin:18px 0 0}
+.security svg{width:16px;height:16px;color:var(--cyan-dark)}
+</style>
+</head>
+
+<body>
+
+<header>
+  <button class="back" type="button" aria-label="Retour" onclick="history.length>1?history.back():location.href='accueil.html'">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <h1>Recharger mon compte</h1>
+  <span></span>
+</header>
+
+<main class="container">
+
+  <div class="intro">
+    <h2>Effectuer une recharge</h2>
+    <p>Ajoutez de l'argent à votre portefeuille electrodigital en toute simplicité.</p>
+  </div>
+
+  <section class="card">
+    <div class="card-title">Informations de paiement</div>
+
+    <div class="field">
+      <label for="amount">Montant de la recharge</label>
+      <div class="input">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 12h.01M17.500 12h.01"/></svg>
+        <input id="amount" type="number" min="3000" step="1" placeholder="Exemple : 5000" inputmode="numeric">
+        <span class="unit">XOF</span>
+      </div>
+      <div class="hint">Montant minimum accepté : 3 000 XOF</div>
+
+      <div class="quick-amounts">
+        <button type="button" onclick="setAmount(3000)">3 000</button>
+        <button type="button" onclick="setAmount(5000)">5 000</button>
+        <button type="button" onclick="setAmount(10000)">10 000</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="phone">Numéro de téléphone utilisé pour payer</label>
+      <div class="input">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M10.500 18h3"/></svg>
+        <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Entrez votre numéro">
+      </div>
+      <div class="hint">Indiquez le numéro associé au moyen de paiement que vous allez utiliser.</div>
+    </div>
+
+
+    <button class="submit" id="submitBtn" type="button" onclick="createDeposit()">
+      Continuer vers le paiement
+    </button>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <div class="security">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.300 8-8 9-4.700-1-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>
+    Paiement sécurisé · electrodigital
+  </div>
+
+</main>
+
+<script>
+const API_URL =
+  "https://kbfnuyojfmhohdbhmmyx.supabase.co/functions/v1/electrodigital-create-deposit";
+
+function getToken(){
+  return localStorage.getItem("electrodigital_session_token")
+    || localStorage.getItem("electrodigital_token")
+    || localStorage.getItem("ed_session_token")
+    || localStorage.getItem("session_token")
+    || localStorage.getItem("token")
+    || "";
+}
+
+function markQuick(value){
+  document.querySelectorAll(".quick-amounts button").forEach(b=>{
+    b.classList.toggle("selected",Number(b.textContent.replace(/\s/g,""))===value);
+  });
+}
+
+function setAmount(value){
+  document.getElementById("amount").value=value;
+  markQuick(value);
+}
+
+document.getElementById("amount").addEventListener("input",e=>{
+  markQuick(Number(e.target.value));
+});
+
+function showStatus(message,type){
+  const box=document.getElementById("status");
+  box.className="status "+type;
+  box.textContent=message;
+}
+
+async function createDeposit(){
+  const amount=Number(document.getElementById("amount").value);
+  const payerPhone=document.getElementById("phone").value.trim();
+  const token=getToken();
+  const btn=document.getElementById("submitBtn");
+
+  if(!token){
+    showStatus("Votre session a expiré. Veuillez vous reconnecter.","error");
+    return;
+  }
+
+  if(!Number.isSafeInteger(amount)||amount<3000){
+    showStatus("Le montant minimum de recharge est de 3 000 XOF.","error");
+    return;
+  }
+
+  if(!/^\+?[0-9][0-9\s().-]{6,27}$/.test(payerPhone)){
+    showStatus("Veuillez saisir un numéro de téléphone valide.","error");
+    return;
+  }
+
+  btn.disabled=true;
+  btn.textContent="Préparation du paiement...";
+  showStatus("Création de votre demande de recharge...","info");
+
+  try{
+    const response=await fetch(API_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer "+token
+      },
+      body:JSON.stringify({
+        amount:amount,
+        payer_phone:payerPhone
+      })
+    });
+
+    const result=await response.json();
+
+    if(!response.ok||!result.success){
+      const errors={
+        session_invalid:"Votre session a expiré. Reconnectez-vous.",
+        minimum_deposit_3000_xof:"Le minimum de recharge est de 3 000 XOF.",
+        invalid_payer_phone:"Le numéro de téléphone est invalide.",
+        saspay_checkout_creation_failed:"Impossible de créer le paiement. Réessayez.",
+        saspay_connection_error:"Le service de paiement est momentanément indisponible."
+      };
+      throw new Error(errors[result.error]||"Une erreur est survenue. Veuillez réessayer.");
+    }
+
+    const checkoutUrl=result.data?.checkout_url;
+
+    if(!checkoutUrl||!checkoutUrl.startsWith("https://")){
+      throw new Error("L'adresse de paiement reçue est invalide.");
+    }
+
+    showStatus("Demande créée. Redirection vers SasPay...","success");
+    window.location.assign(checkoutUrl);
+
+  }catch(error){
+    showStatus(error.message||"Erreur de connexion. Réessayez.","error");
+    btn.disabled=false;
+    btn.textContent="Continuer vers le paiement";
+  }
+}
+</script>
+
+</body>
+</html>
