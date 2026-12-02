@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B2A5B">
+<title>Mon compte - electrodigital</title>
+<style>
+:root{--navy:#0B2A5B;--blue:#0E4A8F;--cyan:#16B8E0;--cyan-light:#5ED8F5;--cyan-dark:#0A87AB;--bg:#f2f6fb;--card:#fff;--text:#12233f;--muted:#6b7a90;--line:#e1e8f0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.top{height:150px;background:linear-gradient(180deg,#0B2A5B,#0E4A8F);padding:max(18px,env(safe-area-inset-top)) 16px 0;position:relative}
+.logout{position:absolute;right:16px;top:max(18px,env(safe-area-inset-top));border:1.5px solid #ffffff66;color:#fff;background:transparent;border-radius:999px;padding:9px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto}
+.profile{background:var(--card);border-radius:28px 28px 0 0;margin-top:-34px;padding:0 18px 18px;position:relative}
+.brand{width:132px;height:132px;border-radius:50%;background:#fff;border:3px solid var(--cyan);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--navy);font-weight:800;font-size:13px;letter-spacing:.3px;position:relative;top:-60px;margin-bottom:-42px;box-shadow:0 6px 16px #0b2a5b33}
+.row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.who{min-width:0}
+.phone{font-size:17px;font-weight:700;color:var(--navy);overflow-wrap:anywhere}
+.level{display:inline-block;background:var(--cyan);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:6px 18px}
+.quick{display:flex;gap:6px}
+.quick a{min-width:66px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:500;transition:transform .12s}
+.quick a:active{transform:scale(.94)}
+.quick svg{width:42px;height:42px}
+.checkin{display:block;margin:12px 14px 0;min-height:170px;border-radius:18px;background:#dbe9f3 url("pointage.png") center/cover no-repeat;position:relative;color:inherit;text-decoration:none;overflow:hidden;box-shadow:0 4px 14px #0b2a5b10}
+.checkin:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fffffff2 0%,#ffffffbd 50%,#ffffff05 100%)}
+.checktext{position:relative;padding:22px 20px;max-width:76%}
+.checktext h2{font-size:20px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.checktext p{font-size:13.5px;line-height:1.45;color:var(--text);margin-bottom:14px}
+.pill{display:inline-block;border-radius:999px;background:var(--navy);color:#fff;padding:11px 20px;font-size:14px;font-weight:700}
+.balances{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 14px 0}
+.balance{position:relative;overflow:hidden;min-height:128px;padding:16px 14px;border-radius:18px;background:linear-gradient(135deg,#0B2A5B,#0E4A8F);color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px #0b2a5b40}
+.balance.income{background:linear-gradient(135deg,#0E4A8F,#16B8E0)}
+.balance::before{content:"";position:absolute;top:0;left:14px;width:34px;height:3px;border-radius:0 0 3px 3px;background:var(--cyan-light)}
+.balance strong{font-size:22px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.balance span{font-size:13.5px;color:#d3f3fc}
+.services{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:14px 14px 0;padding:20px 12px;box-shadow:0 4px 14px #0b2a5b10}
+.services h2{font-size:17px;color:var(--navy);margin:0 0 20px 6px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 6px}
+.service{border:0;background:none;text-decoration:none;color:var(--text);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;font:inherit;font-size:12.5px;line-height:1.3;padding:0;min-width:0;cursor:pointer;transition:transform .12s}
+.service:active{transform:scale(.94)}
+.service svg{width:46px;height:46px}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:0;width:100%;height:calc(68px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.nav-item{position:relative;text-decoration:none;color:var(--muted);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;font-size:11px;font-weight:500}
+.nav-icon svg{width:24px;height:24px;display:block}
+.nav-item.active{color:var(--navy);font-weight:700}
+.nav-item.active::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--cyan)}
+.nav-item.active .nav-icon{color:var(--cyan-dark)}
+.toast{position:fixed;z-index:30;left:18px;right:18px;bottom:calc(86px + env(safe-area-inset-bottom));max-width:484px;margin:0 auto;background:var(--navy);color:#fff;border-radius:12px;padding:14px;line-height:1.45;font-size:14px;display:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:12px}
+</style>
+</head>
+<body>
+
+<header class="top"><button class="logout" id="logout" type="button">Se déconnecter</button></header>
+
+<main class="wrap">
+  <section class="profile">
+    <div class="brand">ELECTRODIGITAL</div>
+    <div class="row">
+      <div class="who">
+        <div class="phone" id="phone">Chargement du compte…</div>
+      </div>
+      <div class="quick">
+        <a href="recharge.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="8" width="28" height="33" rx="5" fill="#dce8ef"/><circle cx="19" cy="23" r="15" fill="#16B8E0"/><path d="M22 14v3m-5 2c1-3 10-3 10 1 0 5-11 2-11 7 0 4 8 5 11 2m-5 3v3" fill="none" stroke="white" stroke-width="2.5"/></svg>Recharger</a>
+        <a href="retrait.html"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="9" r="7" fill="#dce4ec"/><rect x="7" y="19" width="27" height="7" rx="2" fill="#dce4ec"/><rect x="7" y="29" width="34" height="7" rx="2" fill="#dce4ec"/><rect x="7" y="39" width="34" height="6" rx="2" fill="#dce4ec"/><rect x="28" y="29" width="13" height="7" fill="#16B8E0"/><rect x="24" y="39" width="17" height="6" fill="#16B8E0"/></svg>Retirer</a>
+        <a href="transactions.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 4h22l9 9v30H9z" fill="#e1e8ee"/><path d="M31 4v10h9" fill="#5ED8F5"/><path d="M16 20h14M16 26h14M16 32h8" stroke="white" stroke-width="3"/><path d="m27 38 11-11 4 4-11 11-5 1z" fill="#0E4A8F"/></svg>Historique</a>
+      </div>
+    </div>
+  </section>
+
+  <a class="checkin" href="pointage.html">
+    <div class="checktext"><h2>Pointage quotidien</h2><p>Connectez-vous chaque jour pour obtenir des récompenses</p><span class="pill">Pointer maintenant &gt;</span></div>
+  </a>
+
+  <section class="balances">
+    <a class="balance" href="transactions.html"><strong id="balance">FCFA —</strong><span>Solde du compte &gt;</span></a>
+    <a class="balance income" href="revenus.html"><strong id="income">FCFA —</strong><span>Revenus cumulés &gt;</span></a>
+  </section>
+
+  <section class="services">
+    <h2>Mes services</h2>
+    <div class="grid">
+      <a class="service" href="apropos.html"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#16B8E0"/><circle cx="24" cy="14" r="3" fill="white"/><path d="M22 21h4l-2 15h-4z" fill="white"/></svg>À propos</a>
+      <a class="service" href="reglementation.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="38" height="27" rx="3" fill="#0E4A8F"/><rect x="10" y="12" width="13" height="17" fill="#dfe9f1"/><rect x="26" y="12" width="12" height="17" fill="#dfe9f1"/><path d="M19 35h10v4H19zM14 40h20v3H14z" fill="#16B8E0"/></svg>Réglementation</a>
+      <a class="service" href="transactions.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 4h23l9 9v31H8z" fill="#e1e8ee"/><path d="M31 4v10h9" fill="#5ED8F5"/><path d="M15 21h16M15 27h16M15 33h9" stroke="white" stroke-width="3"/></svg>Historique</a>
+      <a class="service" href="assistance.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 25a17 17 0 0 1 34 0v10h-7V24a10 10 0 0 0-20 0v11H7z" fill="#5ED8F5"/><rect x="5" y="24" width="9" height="16" rx="4" fill="#16B8E0"/><rect x="34" y="24" width="9" height="16" rx="4" fill="#16B8E0"/></svg>Service client</a>
+      <button class="service" id="download" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 4h8v22h9L24 40 11 26h9z" fill="#16B8E0"/><rect x="8" y="39" width="32" height="5" rx="2" fill="#dce5ee"/></svg>Télécharger l'app</button>
+      <a class="service" href="carte-bancaire.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="32" height="35" rx="5" fill="#dfe8f0"/><rect x="12" y="5" width="30" height="34" rx="5" fill="#0E4A8F"/><rect x="12" y="14" width="30" height="8" fill="#5ED8F5"/></svg>Lier une carte bancaire</a>
+      <a class="service" href="changer-mot-de-passe.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="20" width="34" height="24" rx="4" fill="#dce6ee"/><path d="M14 20v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#16B8E0" stroke-width="5"/><path d="M18 29h12M18 35h9" stroke="white" stroke-width="3"/></svg>Changer le mot de passe</a>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="Navigation principale">
+  <a href="accueil.html" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></span><span>Accueil</span></a>
+  <a href="produit.html" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span>Produit</span></a>
+  <a href="equipe.html" class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.2c2.4.3 4 2.2 4 4.8"/></svg></span><span>Équipe</span></a>
+  <a href="profil.html" class="nav-item active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span>Mon compte</span></a>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const token=localStorage.getItem("electrodigital_session_token");
+if(!token){location.replace("connexion.html");return}
+
+let u={};try{u=JSON.parse(localStorage.getItem("electrodigital_user")||"{}")}catch(e){}
+document.getElementById("phone").textContent=u.phone_e164||u.phone_number||u.phone||"Compte electrodigital";
+
+const show=m=>{const e=document.getElementById("toast");e.textContent=m;e.style.display="block";setTimeout(()=>e.style.display="none",4500)};
+const clearSession=()=>{localStorage.removeItem("electrodigital_session_token");localStorage.removeItem("electrodigital_user");location.replace("connexion.html")};
+
+document.getElementById("logout").onclick=clearSession;
+document.getElementById("download").onclick=()=>show("L'application electrodigital sera bientôt disponible au téléchargement. Merci pour votre patience.");
+
+const fmt=n=>"FCFA "+new Intl.NumberFormat("fr-FR").format(Number(n||0));
+
+fetch("https://kbfnuyojfmhohdbhmmyx.supabase.co/functions/v1/electrodigital-dashboard",{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+  body:"{}",
+  cache:"no-store"
+}).then(async r=>{
+  const j=await r.json();
+  if(r.status===401){clearSession();return}
+  if(!r.ok||!j.success)throw Error();
+  const d=j.data?.data||j.data||{};
+  document.getElementById("balance").textContent=fmt(d.balance_xof??d.balance??d.account_balance??0);
+  document.getElementById("income").textContent=fmt(d.cumulative_income_xof??d.total_income_xof??d.cumulative_income??d.total_income??0);
+}).catch(()=>{
+  document.getElementById("balance").textContent="Indisponible";
+  document.getElementById("income").textContent="Indisponible";
+  show("Impossible de charger les informations du compte. Réessayez plus tard.");
+});
+})();
+</script>
+</body>
+</html>
