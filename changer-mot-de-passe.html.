@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2A5B">
+<title>Changer le mot de passe - electrodigital</title>
+<style>
+:root{
+  --navy:#0B2A5B;
+  --blue:#0E4A8F;
+  --cyan:#16B8E0;
+  --cyan-light:#5ED8F5;
+  --cyan-dark:#0A87AB;
+  --bg:#f2f6fb;
+  --line:#e1e8f0;
+  --text:#12233f;
+  --muted:#6b7a90;
+  --red:#c0392b;
+  --green:#16834b;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;
+  padding-bottom:calc(34px + env(safe-area-inset-bottom));
+  line-height:1.55
+}
+header{
+  background:linear-gradient(180deg,#0B2A5B,#0E4A8F);
+  color:#fff;padding:max(14px,env(safe-area-inset-top)) 14px 70px;
+  border-radius:0 0 28px 28px
+}
+.bar{
+  max-width:650px;margin:0 auto;
+  display:grid;grid-template-columns:44px 1fr 44px;
+  align-items:center;min-height:50px
+}
+.back{
+  width:44px;height:44px;border:0;background:#ffffff1f;color:#fff;
+  border-radius:14px;display:grid;place-items:center;cursor:pointer
+}
+.back svg{width:24px;height:24px}
+.bar h1{font-size:18px;font-weight:700;text-align:center}
+.hero{max-width:650px;margin:18px auto 0;padding:0 6px}
+.eyebrow{
+  display:inline-block;font-size:11px;font-weight:700;
+  letter-spacing:1px;color:var(--cyan-light);
+  background:#5ed8f51f;border:1px solid #5ed8f540;
+  border-radius:999px;padding:6px 12px
+}
+.hero h2{font-size:24px;line-height:1.25;margin:14px 0 8px}
+.hero p{font-size:14.5px;color:#d4e6f7;max-width:520px}
+main{max-width:650px;margin:-44px auto 0;padding:0 14px}
+.card{
+  background:#fff;border:1px solid var(--line);
+  border-radius:20px;padding:20px 18px;margin-top:16px;
+  box-shadow:0 4px 14px #0b2a5b10
+}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ico{
+  flex:none;width:44px;height:44px;border-radius:14px;
+  display:grid;place-items:center;background:#e8f8fd;color:var(--cyan-dark)
+}
+.ico svg{width:23px;height:23px}
+.card h3{font-size:18px;color:var(--navy);line-height:1.3}
+.description{font-size:14px;color:#3d4d66;margin-bottom:18px}
+.field{margin-top:17px}
+.field label{
+  display:block;font-size:13px;font-weight:700;
+  color:var(--navy);margin-bottom:8px
+}
+.input-wrap{position:relative}
+.input-wrap input{
+  width:100%;height:53px;border:1.5px solid #dce5ef;
+  border-radius:13px;padding:0 52px 0 15px;
+  background:#f9fbfd;color:var(--text);
+  font-size:15px;outline:none;transition:.2s
+}
+.input-wrap input:focus{
+  border-color:var(--cyan);background:#fff;
+  box-shadow:0 0 0 3px #16b8e01c
+}
+.eye{
+  position:absolute;right:8px;top:7px;width:39px;height:39px;
+  border:0;border-radius:10px;background:transparent;
+  color:#718198;display:grid;place-items:center;cursor:pointer
+}
+.eye svg{width:21px;height:21px}
+.hint{font-size:12px;color:var(--muted);margin-top:7px}
+.requirements{
+  background:#f5f9fc;border:1px solid var(--line);
+  border-radius:13px;padding:13px 14px;margin-top:17px
+}
+.requirements strong{
+  display:block;color:var(--navy);font-size:13px;margin-bottom:7px
+}
+.requirements p{font-size:12px;color:var(--muted);margin-top:5px}
+.requirements p::before{content:"• ";color:var(--cyan-dark);font-weight:bold}
+.message{
+  display:none;padding:13px 14px;border-radius:12px;
+  font-size:13px;margin-top:16px;line-height:1.5
+}
+.message.error{display:block;background:#fff0ef;color:var(--red);border:1px solid #f5d0cc}
+.message.success{display:block;background:#edf9f2;color:var(--green);border:1px solid #ccebd8}
+.submit{
+  width:100%;height:54px;border:0;border-radius:999px;
+  background:linear-gradient(110deg,var(--navy),var(--blue));
+  color:#fff;font-size:15px;font-weight:800;
+  margin-top:20px;cursor:pointer;
+  box-shadow:0 8px 18px #0b2a5b25
+}
+.submit:disabled{opacity:.6;cursor:wait}
+.security{
+  display:flex;gap:11px;align-items:flex-start;
+  background:#eaf7fb;border:1px solid #d3eef5;
+  padding:14px;border-radius:14px;margin-top:16px
+}
+.security svg{width:21px;height:21px;flex:none;color:var(--cyan-dark)}
+.security p{font-size:12px;color:#36566d}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+.back:focus-visible,.submit:focus-visible,.eye:focus-visible{
+  outline:3px solid var(--cyan);outline-offset:2px
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <button class="back" type="button" aria-label="Retour"
+      onclick="history.length>1?history.back():location.href='profil.html'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 5l-7 7 7 7"/>
+      </svg>
+    </button>
+    <h1>Sécurité du compte</h1>
+    <span></span>
+  </div>
+
+  <section class="hero">
+    <span class="eyebrow">PROTECTION DE VOTRE COMPTE</span>
+    <h2>Changer votre mot de passe</h2>
+    <p>
+      Modifiez votre mot de passe régulièrement pour renforcer
+      la sécurité de votre compte electrodigital.
+    </p>
+  </section>
+</header>
+
+<main>
+  <section class="card">
+    <div class="card-head">
+      <span class="ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="10" width="16" height="11" rx="2"/>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+          <path d="M12 14v3"/>
+        </svg>
+      </span>
+      <h3>Informations de sécurité</h3>
+    </div>
+
+    <p class="description">
+      Saisissez votre mot de passe actuel, puis choisissez
+      un nouveau mot de passe personnel.
+    </p>
+
+    <form id="passwordForm" autocomplete="off">
+
+      <div class="field">
+        <label for="currentPassword">Mot de passe actuel</label>
+        <div class="input-wrap">
+          <input id="currentPassword" type="password"
+            placeholder="Votre mot de passe actuel"
+            minlength="8" maxlength="128" required
+            autocomplete="current-password">
+          <button class="eye" type="button" data-target="currentPassword"
+            aria-label="Afficher le mot de passe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="newPassword">Nouveau mot de passe</label>
+        <div class="input-wrap">
+          <input id="newPassword" type="password"
+            placeholder="Créer un nouveau mot de passe"
+            minlength="8" maxlength="128" required
+            autocomplete="new-password">
+          <button class="eye" type="button" data-target="newPassword"
+            aria-label="Afficher le mot de passe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <p class="hint">Minimum 8 caractères.</p>
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirmer le nouveau mot de passe</label>
+        <div class="input-wrap">
+          <input id="confirmPassword" type="password"
+            placeholder="Répéter le nouveau mot de passe"
+            minlength="8" maxlength="128" required
+            autocomplete="new-password">
+          <button class="eye" type="button" data-target="confirmPassword"
+            aria-label="Afficher le mot de passe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="requirements">
+        <strong>Conseils pour votre sécurité</strong>
+        <p>Utilisez au moins 8 caractères.</p>
+        <p>Évitez les mots de passe faciles à deviner.</p>
+        <p>Ne partagez jamais votre mot de passe.</p>
+      </div>
+
+      <div id="message" class="message" role="alert"></div>
+
+      <button class="submit" id="submitButton" type="submit">
+        Modifier mon mot de passe
+      </button>
+    </form>
+  </section>
+
+  <div class="security">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l8 3v6c0 4.5-3.3 8-8 9-4.7-1-8-4.5-8-9V6z"/>
+      <path d="M8.5 12l2.5 2.5 4.5-5"/>
+    </svg>
+    <p>
+      Votre mot de passe est traité de manière sécurisée.
+      Après sa modification, les autres sessions de votre compte
+      seront déconnectées.
+    </p>
+  </div>
+
+  <p class="foot">electrodigital © 2026</p>
+</main>
+
+<script>
+const SUPABASE_URL = "https://kbfnuyojfmhohdbhmmyx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_L2xd9D-rR_VgSJaMJDw4ig_jyHgQ_Hw";
+const FUNCTION_URL =
+  SUPABASE_URL + "/functions/v1/electrodigital-change-password";
+
+const form = document.getElementById("passwordForm");
+const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
+
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = "message " + type;
+}
+
+document.querySelectorAll(".eye").forEach(button => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.target);
+    input.type = input.type === "password" ? "text" : "password";
+    button.setAttribute(
+      "aria-label",
+      input.type === "password"
+        ? "Afficher le mot de passe"
+        : "Masquer le mot de passe"
+    );
+  });
+});
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const token = localStorage.getItem("electrodigital_session_token");
+
+  if (!token) {
+    showMessage(
+      "Votre session est absente. Veuillez vous reconnecter.",
+      "error"
+    );
+    return;
+  }
+
+  const currentPassword =
+    document.getElementById("currentPassword").value;
+  const newPassword =
+    document.getElementById("newPassword").value;
+  const confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+  if (newPassword.length < 8) {
+    showMessage(
+      "Le nouveau mot de passe doit contenir au moins 8 caractères.",
+      "error"
+    );
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    showMessage(
+      "Les deux nouveaux mots de passe ne correspondent pas.",
+      "error"
+    );
+    return;
+  }
+
+  if (currentPassword === newPassword) {
+    showMessage(
+      "Le nouveau mot de passe doit être différent de l'ancien.",
+      "error"
+    );
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Modification en cours...";
+  message.className = "message";
+  message.textContent = "";
+
+  try {
+    const response = await fetch(FUNCTION_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify({
+        current_password: currentPassword,
+        new_password: newPassword,
+        confirm_password: confirmPassword
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      if (result.code === "SESSION_INVALID") {
+        localStorage.removeItem("electrodigital_session_token");
+        showMessage(
+          "Votre session a expiré. Vous allez être redirigé vers la connexion.",
+          "error"
+        );
+        setTimeout(() => {
+          location.href = "connexion.html";
+        }, 1800);
+        return;
+      }
+
+      throw new Error(result.error || "Impossible de modifier le mot de passe.");
+    }
+
+    showMessage(
+      "Votre mot de passe a été modifié avec succès.",
+      "success"
+    );
+
+    form.reset();
+
+  } catch (error) {
+    showMessage(
+      error.message || "Une erreur est survenue. Veuillez réessayer.",
+      "error"
+    );
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Modifier mon mot de passe";
+  }
+});
+</script>
+</body>
+</html>
