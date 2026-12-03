@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B2A5B">
+<title>Mes transactions - electrodigital</title>
+<style>
+:root{--navy:#0B2A5B;--blue:#0E4A8F;--cyan:#16B8E0;--cyan-light:#5ED8F5;--cyan-dark:#0A87AB;--bg:#f2f6fb;--line:#e1e8f0;--text:#12233f;--muted:#6b7a90;--green:#1a8a54;--red:#c0392b;--amber:#9a6b00}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(180deg,#0B2A5B,#0E4A8F);color:#fff;padding:max(14px,env(safe-area-inset-top)) 14px 22px;border-radius:0 0 26px 26px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:92px}
+.back{width:44px;height:44px;border:0;background:#ffffff1f;color:#fff;border-radius:14px;display:grid;place-items:center;cursor:pointer}
+.back svg{width:24px;height:24px}
+header h1{font-size:18px;font-weight:700;text-align:center}
+.page{width:100%;max-width:560px;margin:0 auto;padding:18px 16px 0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:22px;box-shadow:0 4px 14px #0b2a5b10}
+.tab{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:12px 6px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
+.tab.active{background:var(--navy);color:#fff}
+.caption{font-size:12px;letter-spacing:.8px;color:var(--muted);font-weight:700;margin:0 4px 12px;text-transform:uppercase}
+.list{display:flex;flex-direction:column;gap:12px}
+.transaction{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 4px 14px #0b2a5b10}
+.tx-top{display:flex;align-items:center;gap:12px}
+.tx-ico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#e8f8fd;color:var(--cyan-dark)}
+.tx-ico.debit{background:#fdeeee;color:var(--red)}
+.tx-ico svg{width:22px;height:22px}
+.tx-main{flex:1;min-width:0}
+.tx-title{display:block;font-size:15px;font-weight:700;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-date{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.tx-side{flex:none;text-align:right}
+.tx-amount{display:block;font-size:16px;font-weight:800;color:var(--green);white-space:nowrap}
+.tx-amount.debit{color:var(--red)}
+.status{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;background:#eef2f7;color:#4b5a70}
+.status.success{background:#e6f6ed;color:var(--green)}
+.status.pending{background:#fff4d9;color:var(--amber)}
+.status.failed{background:#fdeeee;color:var(--red)}
+.tx-details{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px 12px}
+.detail{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;font-size:13px}
+.detail+.detail{border-top:1px solid var(--line)}
+.detail .label{color:var(--muted)}
+.detail .value{text-align:right;font-weight:700;color:var(--text);overflow-wrap:anywhere}
+.empty,.error{padding:28px 16px;text-align:center;background:#fff;border:1.5px dashed #c9e7f1;border-radius:16px;color:var(--muted);font-size:14px;line-height:1.55}
+.retry{margin-top:14px;background:var(--navy);border:0;border-radius:999px;padding:11px 22px;font:inherit;font-size:14px;font-weight:700;color:#fff;cursor:pointer}
+.more{display:block;width:100%;margin-top:16px;height:52px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.more:hover{background:var(--navy);color:#fff}
+.more:disabled{opacity:.5;cursor:default}
+.more-error{margin-top:12px;text-align:center;font-size:13px;color:var(--red)}
+.loading{text-align:center;color:var(--muted);padding:22px;font-size:14px}
+.back:focus-visible,.tab:focus-visible,.more:focus-visible,.retry:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <button class="back" type="button" onclick="history.length>1?history.back():location.href='accueil.html'" aria-label="Retour">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <h1>Mes transactions</h1>
+  <span></span>
+</header>
+
+<main class="page">
+  <nav class="tabs" aria-label="Filtrer les transactions">
+    <button class="tab active" data-filter="tout">Tout</button>
+    <button class="tab" data-filter="recharges">Recharges</button>
+    <button class="tab" data-filter="retraits">Retraits</button>
+  </nav>
+
+  <p class="caption">Historique des opérations</p>
+  <section id="transactions" class="list" aria-live="polite">
+    <div class="loading">Chargement des transactions…</div>
+  </section>
+  <button id="loadMore" class="more" type="button" hidden>Afficher plus</button>
+  <div id="moreError" class="more-error" role="alert"></div>
+</main>
+
+<script>
+const API_URL = "https://kbfnuyojfmhohdbhmmyx.supabase.co/functions/v1/electrodigital-transactions";
+const TOKEN_KEY = "electrodigital_session_token";
+const list = document.getElementById("transactions");
+const moreBtn = document.getElementById("loadMore");
+const moreError = document.getElementById("moreError");
+let activeFilter = "tout";
+let offset = 0;
+const limit = 25;
+let loading = false;
+let hasMore = false;
+
+const ICON_IN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7L7 17M16 17H7V8"/></svg>';
+const ICON_OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+
+function money(value){
+  const n = Number(value || 0);
+  return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(n) + " F";
+}
+function dateParts(value){
+  const d = new Date(value);
+  if(Number.isNaN(d.getTime())) return {date:"—",time:"—"};
+  return {
+    date:new Intl.DateTimeFormat("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric"}).format(d),
+    time:new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",hour12:false}).format(d)
+  };
+}
+function statusInfo(status){
+  const s = String(status || "").toLowerCase();
+  if(["success","successful","completed","paid","approved","succeeded","credited"].includes(s))
+    return ["Réussie","success"];
+  if(["pending","processing","review","under_review","initiated"].includes(s))
+    return ["En attente","pending"];
+  if(["failed","rejected","cancelled","canceled","expired"].includes(s))
+    return ["Échouée","failed"];
+  return [status ? String(status).replaceAll("_"," ") : "En cours","pending"];
+}
+function row(label,value){
+  return `<div class="detail"><span class="label">${label}</span><span class="value">${value}</span></div>`;
+}
+function renderItem(item){
+  const [statusLabel,statusClass] = statusInfo(item.status);
+  const p = dateParts(item.created_at);
+  const debit = item.direction === "debit" || item.kind === "retrait" || item.kind === "achat";
+  const sign = (debit && item.kind === "retrait" ? "−" : item.direction === "debit" ? "−" : "+");
+  let details = "";
+  if(item.kind === "retrait"){
+    const d = item.details || {};
+    details = '<div class="tx-details">'
+      + row("Montant demandé",money(d.amount_requested))
+      + row("Frais",money(d.fee))
+      + row("Montant à recevoir",money(d.amount_received))
+      + '</div>';
+  }
+  return `<article class="transaction">
+    <div class="tx-top">
+      <span class="tx-ico ${debit?"debit":""}">${debit?ICON_OUT:ICON_IN}</span>
+      <div class="tx-main">
+        <span class="tx-title">${escapeHtml(item.title || "Transaction")}</span>
+        <span class="tx-date">${p.date} · ${p.time}</span>
+      </div>
+      <div class="tx-side">
+        <span class="tx-amount ${debit?"debit":""}">${sign}${money(item.amount)}</span>
+        <span class="status ${statusClass}">${escapeHtml(statusLabel)}</span>
+      </div>
+    </div>
+    ${details}
+  </article>`;
+}
+function escapeHtml(v){
+  return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function showMessage(message, retry=false){
+  list.innerHTML = `<div class="${retry?"error":"empty"}">${escapeHtml(message)}${retry?'<br><button class="retry" onclick="reloadTransactions()">Réessayer</button>':""}</div>`;
+}
+async function loadTransactions(reset=false){
+  if(loading) return;
+  const token = localStorage.getItem(TOKEN_KEY);
+  if(!token){showMessage("Votre session a expiré. Veuillez vous reconnecter.");return;}
+  if(reset){offset=0;moreError.textContent="";list.innerHTML='<div class="loading">Chargement des transactions…</div>';}
+  loading=true;moreBtn.disabled=true;
+  try{
+    const response=await fetch(API_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+      body:JSON.stringify({action:"list",filter:activeFilter,offset,limit})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(response.status===401 || result.code==="SESSION_INVALID"){
+      localStorage.removeItem(TOKEN_KEY);
+      showMessage("Votre session a expiré. Veuillez vous reconnecter.");
+      return;
+    }
+    if(!response.ok || !result.success) throw new Error(result.error || "Impossible de charger les transactions.");
+    const items=Array.isArray(result.data)?result.data:[];
+    if(reset) list.innerHTML="";
+    if(items.length) list.insertAdjacentHTML("beforeend",items.map(renderItem).join(""));
+    else if(reset) showMessage("Aucune transaction à afficher.");
+    offset+=items.length;
+    hasMore=Boolean(result.pagination && result.pagination.has_more);
+    moreBtn.hidden=!hasMore;
+    moreError.textContent="";
+  }catch(error){
+    if(reset) showMessage(error.message || "Une erreur est survenue.",true);
+    else moreError.textContent=error.message || "Impossible de charger la suite.";
+  }finally{
+    loading=false;moreBtn.disabled=false;
+  }
+}
+function reloadTransactions(){loadTransactions(true);}
+document.querySelectorAll(".tab").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    activeFilter=button.dataset.filter;
+    loadTransactions(true);
+  });
+});
+moreBtn.addEventListener("click",()=>loadTransactions(false));
+loadTransactions(true);
+</script>
+</body>
+</html>
