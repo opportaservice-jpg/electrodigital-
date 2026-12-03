@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B2A5B">
+<title>Retrait - electrodigital</title>
+<style>
+:root{--navy:#0B2A5B;--blue:#0E4A8F;--cyan:#16B8E0;--cyan-light:#5ED8F5;--cyan-dark:#0A87AB;--bg:#f2f6fb;--field:#f3f5f8;--line:#c9e7f1;--card-line:#e1e8f0;--text:#12233f;--muted:#6b7a90;--red:#c0392b;--green:#1a8a54}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(180deg,#0B2A5B,#0E4A8F);color:#fff;padding:max(14px,env(safe-area-inset-top)) 14px 74px;border-radius:0 0 26px 26px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:92px}
+.back{width:44px;height:44px;border:0;background:#ffffff1f;color:#fff;border-radius:14px;display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.back svg{width:24px;height:24px}
+header h1{font-size:18px;font-weight:700;text-align:center}
+.container{width:100%;max-width:480px;margin:-52px auto 0;padding:0 16px}
+.loading{text-align:center;color:var(--muted);padding:40px 0;font-size:14px}
+.balance{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;border-radius:18px;background:linear-gradient(135deg,#0B2A5B,#0E4A8F 70%,#1593C4);border:1px solid #ffffff26;box-shadow:0 10px 24px #0b2a5b40;color:#fff}
+.balance:before{content:"";position:absolute;top:0;left:18px;width:34px;height:3px;border-radius:0 0 3px 3px;background:var(--cyan-light)}
+.balance small{display:block;color:#bfeefb;font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase}
+.balance strong{display:block;font-size:28px;font-weight:800;margin-top:8px;letter-spacing:-.3px;overflow-wrap:anywhere}
+.balance .ico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#ffffff1f;border:1px solid #ffffff22;color:var(--cyan-light)}
+.balance .ico svg{width:24px;height:24px}
+.card{background:#fff;border:1px solid var(--card-line);border-radius:18px;padding:18px;margin-top:16px;box-shadow:0 4px 14px #0b2a5b10}
+.card h2{font-size:13px;font-weight:700;margin-bottom:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.account{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--card-line);font-size:14px}
+.account:first-of-type{padding-top:0}
+.account:last-child{border:0;padding-bottom:0}
+.account span:first-child{color:var(--muted)}
+.account span:last-child{text-align:right;overflow-wrap:anywhere;font-weight:700}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:9px}
+.input{display:flex;align-items:center;gap:12px;height:56px;padding:0 14px;background:var(--field);border:1.5px solid var(--line);border-radius:10px;transition:border-color .15s,box-shadow .15s}
+.input:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px #16b8e033}
+.input svg{flex:none;width:24px;height:24px;color:var(--cyan-dark)}
+.input input{flex:1;min-width:0;height:100%;border:0;background:transparent;font:inherit;font-size:16px;color:var(--text);outline:none}
+.input input::placeholder{color:var(--muted)}
+.input .unit{flex:none;font-size:13px;font-weight:700;color:var(--cyan-dark)}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+.summary{margin-top:18px;background:var(--bg);border:1px solid var(--card-line);border-radius:14px;padding:4px 14px}
+.summary>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;font-size:14px;border-bottom:1px solid var(--card-line)}
+.summary>div span{color:var(--muted)}
+.summary>div strong{font-weight:700}
+.summary .total{border:0}
+.summary .total span{color:var(--text);font-weight:700}
+.summary .total strong{color:var(--cyan-dark);font-size:17px;font-weight:800}
+.notice{margin-top:14px;padding:12px 14px;border-radius:12px;background:#e8f8fd;border:1px solid #bfeaf6;border-left:4px solid var(--cyan);color:#0f4c63;font-size:13px;line-height:1.55}
+.submit{display:block;width:100%;height:56px;margin-top:18px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer;transition:background .15s,transform .1s}
+.submit:hover{background:var(--blue)}.submit:active{transform:scale(.98)}
+.submit:disabled{opacity:.5;cursor:not-allowed}
+.message{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.5;text-align:center}
+.message.error{display:block;background:#fdeeee;color:#a32929}
+.message.success{display:block;background:#e9f8ef;color:#1a6b3b}
+#result{display:none}
+#result .lead{font-size:14px;color:var(--muted);margin-bottom:10px;line-height:1.5}
+.result-ref{color:var(--cyan-dark);font-weight:800}
+.pending{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:#fff4d9;color:#9a6b00}
+.modal-overlay{position:fixed;inset:0;z-index:30;background:#0b1b3a99}
+.modal-overlay[hidden],.modal[hidden]{display:none}
+.modal{position:fixed;z-index:31;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 40px);max-width:380px;background:#fff;border-radius:24px;padding:26px 22px 20px;text-align:center;box-shadow:0 20px 50px #0b2a5b66;animation:pop .18s ease}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.modal-ico{width:58px;height:58px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;background:#e8f8fd;color:var(--cyan-dark)}
+.modal-ico svg{width:30px;height:30px}
+.modal h3{margin:0 0 6px;font-size:20px;color:var(--navy)}
+.modal-text{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.modal-lines{background:var(--bg);border:1px solid var(--card-line);border-radius:14px;padding:4px 14px;margin-bottom:20px;text-align:left}
+.modal-lines div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;font-size:14px;border-bottom:1px solid var(--card-line)}
+.modal-lines div:last-child{border:0}
+.modal-lines span{color:var(--muted)}.modal-lines strong{font-weight:700}
+.modal-lines .pay strong{color:var(--cyan-dark);font-weight:800}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-btn{height:50px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.modal-btn.ghost{background:#eef2f7;color:var(--navy)}
+.back:focus-visible,.submit:focus-visible,.modal-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.modal{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="back" href="accueil.html" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <h1>Retirer mon argent</h1>
+  <span></span>
+</header>
+
+<main class="container">
+
+  <div id="loader" class="loading">Vérification de votre compte...</div>
+
+  <div id="content" style="display:none">
+    <section class="balance">
+      <div>
+        <small>Solde disponible</small>
+        <strong id="balance">0 XOF</strong>
+      </div>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12v3"/><path d="M4 7v10a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6a2 2 0 0 1-2-1z"/><path d="M16 13.5h.01"/></svg></span>
+    </section>
+
+    <section class="card">
+      <h2>Compte de retrait</h2>
+      <div class="account"><span>Opérateur</span><span id="operator">—</span></div>
+      <div class="account"><span>Numéro</span><span id="accountNumber">—</span></div>
+      <div class="account"><span>Bénéficiaire</span><span id="beneficiary">—</span></div>
+    </section>
+
+    <section class="card">
+      <h2>Montant du retrait</h2>
+      <label for="amount">Montant souhaité</label>
+      <div class="input">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 12h.01M17.5 12h.01"/></svg>
+        <input id="amount" type="number" min="1500" step="1" inputmode="numeric" placeholder="Ex. : 5000">
+        <span class="unit">XOF</span>
+      </div>
+      <div class="hint" id="minimumHint">Minimum : 1 500 XOF</div>
+
+      <div class="summary">
+        <div><span>Montant demandé</span><strong id="requested">0 XOF</strong></div>
+        <div><span>Frais de retrait</span><strong id="fee">0 XOF</strong></div>
+        <div class="total"><span>Montant à recevoir</span><strong id="payout">0 XOF</strong></div>
+      </div>
+
+      <div class="notice">
+        Les frais de retrait sont de <strong id="feeRate">18 %</strong>.
+        Votre demande sera transmise à l'administration pour vérification et validation.
+      </div>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <button id="submitBtn" class="submit" disabled>Confirmer le retrait</button>
+    </section>
+
+    <section class="card" id="result">
+      <h2>Demande enregistrée</h2>
+      <p class="lead">Votre demande a été transmise à l'administration.</p>
+      <div class="account"><span>Référence</span><span class="result-ref" id="reference">—</span></div>
+      <div class="account"><span>Montant demandé</span><span id="resultRequested">—</span></div>
+      <div class="account"><span>Frais</span><span id="resultFee">—</span></div>
+      <div class="account"><span>Montant à recevoir</span><span id="resultPayout">—</span></div>
+      <span class="pending">Statut : En attente de validation</span>
+    </section>
+  </div>
+
+  <div id="fatal" class="message"></div>
+</main>
+
+<div class="modal-overlay" id="confirmOverlay" hidden></div>
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+  <div class="modal-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></div>
+  <h3 id="confirmTitle">Confirmer le retrait</h3>
+  <p class="modal-text">Vous allez demander un retrait vers votre compte Mobile Money.</p>
+  <div class="modal-lines">
+    <div><span>Montant demandé</span><strong id="cmRequested"></strong></div>
+    <div><span>Frais</span><strong id="cmFee"></strong></div>
+    <div class="pay"><span>À recevoir</span><strong id="cmPayout"></strong></div>
+  </div>
+  <div class="modal-actions">
+    <button type="button" class="modal-btn ghost" id="confirmCancel">Annuler</button>
+    <button type="button" class="modal-btn" id="confirmOk">Confirmer</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const API =
+    "https://kbfnuyojfmhohdbhmmyx.supabase.co/functions/v1/electrodigital-withdrawal";
+
+  const TOKEN_KEY = "electrodigital_session_token";
+  const token = localStorage.getItem(TOKEN_KEY);
+
+  const $ = id => document.getElementById(id);
+
+  let minimum = 1500;
+  let feePercent = 18;
+  let balance = 0;
+  let busy = false;
+
+  const money = value =>
+    new Intl.NumberFormat("fr-FR").format(Number(value || 0)) + " XOF";
+
+  function showMessage(message, type) {
+    const box = $("message");
+    box.textContent = message;
+    box.className = "message " + type;
+  }
+
+  function showFatal(message) {
+    $("loader").style.display = "none";
+    $("content").style.display = "none";
+    $("fatal").textContent = message;
+    $("fatal").className = "message error";
+  }
+
+  function askConfirm(amount) {
+    return new Promise(resolve => {
+      const fee = Math.round(amount * feePercent / 100);
+      const overlay = $("confirmOverlay");
+      const modal = $("confirmModal");
+      const okBtn = $("confirmOk");
+      const noBtn = $("confirmCancel");
+      $("cmRequested").textContent = money(amount);
+      $("cmFee").textContent = money(fee);
+      $("cmPayout").textContent = money(Math.max(0, amount - fee));
+      overlay.hidden = false;
+      modal.hidden = false;
+      okBtn.focus();
+      function close(result) {
+        overlay.hidden = true;
+        modal.hidden = true;
+        okBtn.removeEventListener("click", onOk);
+        noBtn.removeEventListener("click", onNo);
+        overlay.removeEventListener("click", onNo);
+        document.removeEventListener("keydown", onKey);
+        resolve(result);
+      }
+      function onOk() { close(true); }
+      function onNo() { close(false); }
+      function onKey(e) { if (e.key === "Escape") close(false); }
+      okBtn.addEventListener("click", onOk);
+      noBtn.addEventListener("click", onNo);
+      overlay.addEventListener("click", onNo);
+      document.addEventListener("keydown", onKey);
+    });
+  }
+
+  async function api(action, extra = {}) {
+    const response = await fetch(API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify({ action, ...extra }),
+      cache: "no-store"
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (response.status === 401 || data.code === "SESSION_INVALID") {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem("electrodigital_user");
+      location.replace("connexion.html");
+      throw new Error("Session expirée.");
+    }
+
+    if (!response.ok || !data.success) {
+      const error = new Error(data.error || "Une erreur est survenue.");
+      error.code = data.code;
+      throw error;
+    }
+
+    return data.data;
+  }
+
+  function updateSummary() {
+    const amount = Math.floor(Number($("amount").value) || 0);
+    const valid = amount >= minimum && amount <= balance;
+
+    const fee = Math.round(amount * feePercent / 100);
+    const payout = Math.max(0, amount - fee);
+
+    $("requested").textContent = money(amount);
+    $("fee").textContent = money(fee);
+    $("payout").textContent = money(payout);
+
+    $("submitBtn").disabled = !valid || busy;
+
+    if (amount > 0 && amount < minimum) {
+      $("amount").setCustomValidity(
+        "Le montant minimum est de " + money(minimum)
+      );
+    } else if (amount > balance) {
+      $("amount").setCustomValidity("Solde disponible insuffisant.");
+    } else {
+      $("amount").setCustomValidity("");
+    }
+  }
+
+  async function loadPage() {
+    if (!token || !/^[a-f0-9]{64}$/i.test(token)) {
+      location.replace("connexion.html");
+      return;
+    }
+
+    try {
+      const data = await api("data");
+
+      if (!data.has_withdrawal_account || !data.withdrawal_account) {
+        location.replace("carte-bancaire.html");
+        return;
+      }
+
+      minimum = Number(data.withdrawal_minimum_xof || 1500);
+      feePercent = Number(data.withdrawal_fee_percent || 18);
+      balance = Number(data.balance_xof || 0);
+
+      $("balance").textContent = money(balance);
+      $("minimumHint").textContent =
+        "Montant minimum : " + money(minimum);
+      $("amount").min = minimum;
+      $("feeRate").textContent = feePercent + " %";
+
+      const account = data.withdrawal_account;
+      $("operator").textContent = account.operator_name || "—";
+      $("accountNumber").textContent = account.account_number || "—";
+      $("beneficiary").textContent = account.beneficiary_name || "—";
+
+      $("loader").style.display = "none";
+      $("content").style.display = "block";
+
+      if (!data.has_purchased_product) {
+        $("submitBtn").disabled = true;
+        showMessage(
+          "Vous devez d'abord acheter un produit pour pouvoir effectuer un retrait.",
+          "error"
+        );
+      }
+
+      if (balance < minimum) {
+        $("submitBtn").disabled = true;
+        showMessage(
+          "Votre solde disponible ne permet pas encore d'effectuer un retrait.",
+          "error"
+        );
+      }
+
+      $("amount").addEventListener("input", updateSummary);
+
+      $("submitBtn").addEventListener("click", submitWithdrawal);
+
+      updateSummary();
+
+    } catch (error) {
+      if (error.code === "WITHDRAWAL_ACCOUNT_REQUIRED") {
+        location.replace("carte-bancaire.html");
+        return;
+      }
+      showFatal(error.message || "Impossible de charger la page de retrait.");
+    }
+  }
+
+  async function submitWithdrawal() {
+    if (busy) return;
+
+    const amount = Math.floor(Number($("amount").value) || 0);
+
+    if (!Number.isSafeInteger(amount) || amount < minimum) {
+      showMessage(
+        "Le montant minimum est de " + money(minimum) + ".",
+        "error"
+      );
+      return;
+    }
+
+    if (amount > balance) {
+      showMessage("Votre solde disponible est insuffisant.", "error");
+      return;
+    }
+
+    if (!(await askConfirm(amount))) {
+      return;
+    }
+
+    busy = true;
+    $("submitBtn").disabled = true;
+    $("submitBtn").textContent = "Traitement en cours...";
+
+    try {
+      const result = await api("create", { amount });
+
+      $("result").style.display = "block";
+      $("reference").textContent = result.reference;
+      $("resultRequested").textContent =
+        money(result.requested_amount_xof);
+      $("resultFee").textContent = money(result.fee_amount_xof);
+      $("resultPayout").textContent =
+        money(result.payout_amount_xof);
+
+      $("balance").textContent =
+        money(balance - Number(result.requested_amount_xof));
+
+      $("amount").value = "";
+      $("amount").disabled = true;
+
+      showMessage(
+        "Votre demande de retrait a été enregistrée avec succès.",
+        "success"
+      );
+
+      $("submitBtn").textContent = "Demande enregistrée";
+      $("submitBtn").disabled = true;
+
+      $("result").scrollIntoView({ behavior: "smooth" });
+
+    } catch (error) {
+      showMessage(error.message || "Impossible d'effectuer le retrait.", "error");
+      $("submitBtn").textContent = "Réessayer";
+      busy = false;
+      updateSummary();
+    }
+  }
+
+  loadPage();
+})();
+</script>
+</body>
+</html>
