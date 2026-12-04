@@ -133,7 +133,7 @@ async function load(){
     document.getElementById("referralCode").textContent=code||"Non disponible";
 
     if(code){
-      personalInviteLink="https://www.electrotecdigital.com/inscription.html?referral="+encodeURIComponent(code);
+      personalInviteLink="https://www.electrotecdigital.com/?referral="+encodeURIComponent(code);
       document.getElementById("inviteLink").textContent=personalInviteLink;
     }else{
       document.getElementById("inviteLink").textContent="Lien indisponible";
