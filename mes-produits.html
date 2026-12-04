@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B2A5B">
+<title>Mes produits - electrodigital</title>
+
+<style>
+:root{--navy:#0B2A5B;--blue:#0E4A8F;--cyan:#16B8E0;--cyan-light:#5ED8F5;--cyan-dark:#0A87AB;--ink:#12233f;--muted:#6b7a90;--line:#e1e8f0;--bg:#f2f6fb;--green:#1a8a54}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(180deg,#0B2A5B,#0E4A8F);color:#fff;padding:max(14px,env(safe-area-inset-top)) 14px 82px;border-radius:0 0 28px 28px}
+.bar{max-width:560px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:50px}
+.back{width:44px;height:44px;border-radius:14px;background:#ffffff1f;color:#fff;display:grid;place-items:center;text-decoration:none}
+.back svg{width:24px;height:24px}
+.bar h1{font-size:18px;font-weight:700;text-align:center}
+.sub{max-width:560px;margin:14px auto 0;padding:0 6px;color:#d4e6f7;font-size:14px;line-height:1.55}
+main{max-width:560px;margin:-56px auto 0;padding:0 14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{position:relative;overflow:hidden;background:linear-gradient(135deg,#0B2A5B,#0E4A8F);border:1px solid #ffffff2e;border-radius:18px;color:#fff;padding:15px 14px;box-shadow:0 10px 24px #0b2a5b40}
+.stat:before{content:"";position:absolute;top:0;left:14px;width:30px;height:3px;border-radius:0 0 3px 3px;background:var(--cyan-light)}
+.stat small{display:block;font-size:11px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:#bfeefb;line-height:1.4}
+.stat strong{display:block;font-size:20px;font-weight:800;margin-top:10px;line-height:1.15;overflow-wrap:anywhere}
+.filter{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin:20px 0 18px;box-shadow:0 4px 14px #0b2a5b10}
+.filter button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:12px 6px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
+.filter button.active{background:var(--navy);color:#fff}
+.count{display:flex;align-items:center;justify-content:space-between;margin:0 4px 12px;font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.count strong{color:var(--cyan-dark);background:#e8f8fd;border-radius:999px;padding:5px 11px;font-size:12px;letter-spacing:0;text-transform:none}
+.product-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px #0b2a5b10}
+.product-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.p-ico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#e8f8fd;color:var(--cyan-dark)}
+.p-ico svg{width:24px;height:24px}
+.product-title{flex:1;min-width:0}
+.product-title h3{font-size:16.5px;color:var(--navy);line-height:1.3;overflow-wrap:anywhere}
+.product-subtitle{color:var(--muted);font-size:12px;margin-top:3px}
+.status{flex:none;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.3px}
+.status.active{color:var(--green);background:#e6f6ed}
+.status.completed{color:#5b6b80;background:#eef2f7}
+.progress-area{margin-bottom:16px}
+.progress-info{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:12.5px}
+.progress-info span{color:var(--muted)}
+.progress-info strong{color:var(--navy)}
+.progress-track{height:9px;border-radius:999px;background:#e9eff5;overflow:hidden}
+.progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--blue))}
+.product-card.done .progress-fill{background:linear-gradient(90deg,#34c27c,var(--green))}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.detail{min-width:0}
+.detail span{display:block;color:var(--muted);font-size:11.5px;margin-bottom:4px}
+.detail strong{display:block;color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+.detail.highlight strong{color:var(--cyan-dark)}
+.dates{display:grid;gap:10px;padding:14px 2px 0}
+.date-line{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
+.date-line span{color:var(--muted)}
+.date-line strong{color:var(--ink);text-align:right;font-weight:600}
+.state{background:#fff;border:1.5px dashed #c9e7f1;border-radius:18px;padding:30px 18px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+.state.error{color:#a32929;background:#fdeeee;border-color:#f3c9c6}
+.state a,.state button{display:inline-block;margin-top:14px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-size:14px;font-weight:700;padding:12px 24px;text-decoration:none;cursor:pointer}
+.back:focus-visible,.filter button:focus-visible,.state a:focus-visible,.state button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="bar">
+    <a class="back" href="produit.html" aria-label="Retour aux produits">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <h1>Mes produits</h1>
+    <span></span>
+  </div>
+  <p class="sub">Suivez l'avancement de chacun de vos achats et vos revenus.</p>
+</header>
+
+<main>
+
+  <section class="stats" aria-label="Résumé de vos investissements">
+    <div class="stat"><small>Montant investi</small><strong id="totalInvested">—</strong></div>
+    <div class="stat"><small>Revenus reçus</small><strong id="totalReceived">—</strong></div>
+  </section>
+
+  <div class="filter" role="group" aria-label="Filtrer vos produits">
+    <button type="button" class="active" data-filter="all">Tous</button>
+    <button type="button" data-filter="active">En cours</button>
+    <button type="button" data-filter="completed">Terminés</button>
+  </div>
+
+  <div class="count">
+    <span>Vos achats</span>
+    <strong id="productCount">Chargement…</strong>
+  </div>
+
+  <section id="products" aria-live="polite">
+    <div class="state">Chargement de vos produits…</div>
+  </section>
+
+</main>
+
+<script>
+(() => {
+  const API =
+    "https://kbfnuyojfmhohdbhmmyx.supabase.co/functions/v1/electrodigital-products";
+
+  const BOX_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg>';
+
+  const money = value =>
+    new Intl.NumberFormat("fr-FR").format(Number(value || 0));
+
+  const escapeHtml = value =>
+    String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[char]));
+
+  function friendlyError(message){
+    const text = String(message || "").trim();
+    if(!text || /^[A-Z0-9_]+$/.test(text) || text === "Failed to fetch"){
+      return "Une erreur est survenue. Vérifiez votre connexion Internet puis réessayez.";
+    }
+    return text;
+  }
+
+  function getSessionToken(){
+    const keys = [
+      "electrodigital_session_token",
+      "ed_session_token",
+      "electrodigital_token",
+      "session_token",
+      "auth_token",
+      "token",
+      "sessionToken"
+    ];
+
+    for(const key of keys){
+      const value = localStorage.getItem(key);
+
+      if(value && /^[a-f0-9]{64}$/i.test(value.trim())){
+        return value.trim();
+      }
+
+      if(value){
+        try{
+          const parsed = JSON.parse(value);
+          const candidate =
+            parsed.token ||
+            parsed.access_token ||
+            parsed.session_token;
+
+          if(candidate && /^[a-f0-9]{64}$/i.test(candidate)){
+            return candidate;
+          }
+        }catch(_){}
+      }
+    }
+
+    for(const key of ["electrodigital_session","user_session","session"]){
+      try{
+        const parsed = JSON.parse(localStorage.getItem(key) || "null");
+        const candidate = parsed &&
+          (parsed.token || parsed.access_token || parsed.session_token);
+
+        if(candidate && /^[a-f0-9]{64}$/i.test(candidate)){
+          return candidate;
+        }
+      }catch(_){}
+    }
+
+    return null;
+  }
+
+  const token = getSessionToken();
+
+  if(!token){
+    location.replace("connexion.html");
+    return;
+  }
+
+  async function post(body){
+    const response = await fetch(API,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer " + token
+      },
+      body:JSON.stringify(body),
+      cache:"no-store"
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if(response.status === 401 || data.code === "SESSION_INVALID"){
+      localStorage.removeItem("electrodigital_session_token");
+      location.replace("connexion.html");
+      throw new Error("Votre session a expiré. Veuillez vous reconnecter.");
+    }
+
+    return {response,data};
+  }
+
+  let allProducts = [];
+  let currentFilter = "all";
+
+  function formatDate(value){
+    if(!value) return "Non disponible";
+
+    const date = new Date(value);
+
+    if(Number.isNaN(date.getTime())) return "Non disponible";
+
+    return new Intl.DateTimeFormat("fr-FR",{
+      day:"2-digit",
+      month:"2-digit",
+      year:"numeric",
+      hour:"2-digit",
+      minute:"2-digit"
+    }).format(date);
+  }
+
+  function getStatus(product){
+    return String(product.status || "").toLowerCase() === "completed"
+      ? "completed"
+      : "active";
+  }
+
+  function updateTotals(){
+    const invested = allProducts.reduce((sum,p) => sum + Number(p.price_xof || 0), 0);
+    const received = allProducts.reduce((sum,p) => sum + Number(p.received_income_xof || 0), 0);
+    document.getElementById("totalInvested").textContent = money(invested) + " FCFA";
+    document.getElementById("totalReceived").textContent = money(received) + " FCFA";
+  }
+
+  function showState(html, isError){
+    const root = document.getElementById("products");
+    root.innerHTML = '<div class="state' + (isError ? " error" : "") + '">' + html + "</div>";
+  }
+
+  function renderProducts(){
+    const root = document.getElementById("products");
+
+    const filtered = allProducts.filter(product => {
+      if(currentFilter === "all") return true;
+      return getStatus(product) === currentFilter;
+    });
+
+    document.getElementById("productCount").textContent =
+      filtered.length + " produit(s)";
+
+    if(!allProducts.length){
+      showState('Vous n’avez pas encore acheté de produit.<br><a href="produit.html">Découvrir les produits</a>');
+      return;
+    }
+
+    if(!filtered.length){
+      showState("Aucun produit ne correspond à ce filtre.");
+      return;
+    }
+
+    root.innerHTML = filtered.map(product => {
+      const status = getStatus(product);
+      const percent = Math.max(0,Math.min(
+        100,Number(product.progress_percent || 0)
+      ));
+
+      const name = product.product_name_snapshot || "Produit";
+      const rank = product.purchase_rank
+        ? "Achat n°" + product.purchase_rank
+        : "Produit acheté";
+
+      const category = product.category_snapshot || "Standard";
+
+      return `
+        <article class="product-card ${status === "completed" ? "done" : ""}">
+
+          <div class="product-top">
+            <span class="p-ico">${BOX_ICON}</span>
+            <div class="product-title">
+              <h3>${escapeHtml(name)}</h3>
+              <div class="product-subtitle">
+                ${escapeHtml(rank)} · ${escapeHtml(category)}
+              </div>
+            </div>
+
+            <span class="status ${status}">
+              ${status === "active" ? "EN COURS" : "TERMINÉ"}
+            </span>
+          </div>
+
+          <div class="progress-area">
+            <div class="progress-info">
+              <span>Progression du cycle</span>
+              <strong>${money(product.days_paid)} / ${money(product.cycle_days)} jours</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}">
+              <div class="progress-fill" style="width:${percent}%"></div>
+            </div>
+          </div>
+
+          <div class="details">
+
+            <div class="detail">
+              <span>Montant investi</span>
+              <strong>${money(product.price_xof)} FCFA</strong>
+            </div>
+
+            <div class="detail">
+              <span>Revenu quotidien</span>
+              <strong>${money(product.daily_income_xof)} FCFA</strong>
+            </div>
+
+            <div class="detail highlight">
+              <span>Revenus déjà reçus</span>
+              <strong>${money(product.received_income_xof)} FCFA</strong>
+            </div>
+
+            <div class="detail highlight">
+              <span>Revenu restant</span>
+              <strong>${money(product.remaining_income_xof)} FCFA</strong>
+            </div>
+
+            <div class="detail">
+              <span>Revenu total prévu</span>
+              <strong>${money(product.total_income_xof)} FCFA</strong>
+            </div>
+
+            <div class="detail">
+              <span>Durée du cycle</span>
+              <strong>${money(product.cycle_days)} jours</strong>
+            </div>
+
+          </div>
+
+          <div class="dates">
+
+            <div class="date-line">
+              <span>Date d'achat</span>
+              <strong>${formatDate(product.started_at || product.created_at)}</strong>
+            </div>
+
+            <div class="date-line">
+              <span>Prochain revenu</span>
+              <strong>${
+                status === "completed"
+                  ? "Cycle terminé"
+                  : formatDate(product.next_income_at)
+              }</strong>
+            </div>
+
+            <div class="date-line">
+              <span>Fin du cycle</span>
+              <strong>${formatDate(product.expires_at)}</strong>
+            </div>
+
+          </div>
+
+        </article>
+      `;
+    }).join("");
+  }
+
+  async function loadProducts(){
+    try{
+      const {response,data} = await post({
+        action:"my_products"
+      });
+
+      if(!response.ok || !data.success){
+        throw new Error(
+          data.error || "Impossible de charger vos produits."
+        );
+      }
+
+      const result = data.data || {};
+
+      allProducts = Array.isArray(result.products)
+        ? result.products
+        : [];
+
+      updateTotals();
+      renderProducts();
+
+    }catch(error){
+      showState(
+        escapeHtml(friendlyError(error.message)) +
+        '<br><button type="button" id="retryBtn">Réessayer</button>',
+        true
+      );
+      document.getElementById("retryBtn").addEventListener("click",loadProducts);
+      document.getElementById("productCount").textContent =
+        "Chargement impossible";
+    }
+  }
+
+  document.querySelectorAll("[data-filter]").forEach(button => {
+    button.addEventListener("click",() => {
+      document.querySelectorAll("[data-filter]").forEach(item =>
+        item.classList.remove("active")
+      );
+
+      button.classList.add("active");
+      currentFilter = button.dataset.filter;
+      renderProducts();
+    });
+  });
+
+  loadProducts();
+})();
+</script>
+
+</body>
+</html>
